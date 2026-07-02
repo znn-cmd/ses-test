@@ -1,36 +1,69 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# SES Mansion — Landing Page
 
-## Getting Started
+Многоязычный (RU / TR / EN) конверсионный лендинг жилого комплекса **SES Mansion** (Алания, район Клеопатры).
+Built with **Next.js 16**, **React 19** and **Tailwind CSS v4**.
 
-First, run the development server:
+Многоязычный, адаптивный, оптимизированный под все устройства одностраничный сайт с формой заявки.
+
+## Возможности / Features
+
+- 🌍 3 языка: Русский / Türkçe / English — переключатель в шапке, автоопределение по языку браузера, запоминание в `localStorage`.
+- 📱 Полностью адаптивный дизайн (мобильные, планшеты, десктоп).
+- 🎨 Фирменный стиль из макетов: тёмно-синий + золото, шрифты Montserrat / Inter.
+- 🏠 Секции: Hero, преимущества, планировки (1+1…5+1 дуплексы с раскрывающимися планами), инфраструктура, галерея (экстерьер/интерьер с лайтбоксом), план оплаты, акция со скидками, цены, локация с картой, форма заявки.
+- 📨 Форма заявки → API-роут `/api/lead` (+ автоматический fallback в WhatsApp).
+- ⚡ Оптимизация изображений через `next/image`, SEO-метаданные, Open Graph.
+
+## Локальный запуск / Local development
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Откройте [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Production-сборка:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run build
+npm run start
+```
 
-## Learn More
+> **Примечание.** Сборка использует webpack (`next build --webpack`), т.к. Turbopack падает, если путь к проекту содержит не-ASCII символы (например, «Новая папка»). На Vercel путь всегда ASCII — сборка проходит в любом случае.
 
-To learn more about Next.js, take a look at the following resources:
+## Развёртывание на Vercel / Deploy to Vercel
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+**Вариант 1 — Vercel CLI:**
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```bash
+npm i -g vercel
+vercel        # предпросмотр
+vercel --prod # прод
+```
 
-## Deploy on Vercel
+**Вариант 2 — GitHub:** запушьте папку `ses-mansion` в репозиторий и импортируйте проект на [vercel.com/new](https://vercel.com/new). Framework определится как Next.js автоматически, дополнительная настройка не требуется.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## ⚠️ Что заменить перед публикацией / Replace before launch
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Все контактные данные вынесены в один объект `CONTACT` в файле [`src/lib/content.ts`](src/lib/content.ts):
+
+| Поле | Значение сейчас (заглушка) | Заменить на |
+| --- | --- | --- |
+| `phoneDisplay` | `+90 555 000 00 00` | реальный телефон (для показа) |
+| `phoneHref` | `905550000000` | телефон для ссылки `tel:` (без `+`) |
+| `whatsappHref` | `905550000000` | номер WhatsApp (без `+`) |
+| `email` | `info@sesconstruction.com` | реальный e-mail |
+| `instagram` | `instagram.com/sesconstruction` | ссылка на Instagram |
+| `mapUrl` / `mapEmbed` | ссылка Google Maps | точная точка на карте при необходимости |
+
+Тексты, цены и планировки — в том же файле `src/lib/content.ts` (объекты `ru`, `tr`, `en`).
+
+### Доставка заявок / Lead delivery (опционально)
+
+По умолчанию заявки пишутся в логи функции (видны в Vercel → Logs). Чтобы пересылать их в Telegram / CRM / на почту, задайте переменную окружения `LEAD_WEBHOOK_URL` — на неё будет уходить POST с JSON заявки. См. [`src/app/api/lead/route.ts`](src/app/api/lead/route.ts).
+
+## Медиа / Media
+
+Изображения (рендеры из исходных материалов) лежат в `public/images/`:
+`exterior/` — фасады и территория, `interior/` — интерьеры и общественные зоны.
