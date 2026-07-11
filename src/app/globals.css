@@ -150,3 +150,176 @@ h4,
   background: color-mix(in srgb, var(--gold) 55%, var(--navy-800));
   border-radius: 8px;
 }
+
+/* ============================================================
+   V2 — unified "light_ver" design system (scoped, does not
+   affect the main page). One palette, one card style, one
+   readable heading font used consistently across every block.
+   ============================================================ */
+.v2 {
+  --v2-bg: #0a1524;
+  --v2-surface: #11223d;
+  --v2-surface-2: #16294a;
+  --v2-line: rgba(201, 162, 75, 0.18);
+  --v2-line-strong: rgba(201, 162, 75, 0.55);
+  --v2-gold: #cba456;
+  --v2-gold-bright: #e4c67d;
+  --v2-cream: #f2ead9;
+  --v2-muted: #9cabbe;
+  --v2-head: var(--font-montserrat), "Segoe UI", system-ui, sans-serif;
+  --v2-body: var(--font-inter), "Segoe UI", system-ui, sans-serif;
+
+  background: var(--v2-bg);
+  color: var(--v2-cream);
+  font-family: var(--v2-body);
+  font-weight: 400;
+}
+
+.v2 h1,
+.v2 h2,
+.v2 h3,
+.v2 h4,
+.v2 .v2-head {
+  font-family: var(--v2-head);
+}
+
+.v2 ::selection {
+  background: var(--v2-gold);
+  color: var(--v2-bg);
+}
+
+.v2-container {
+  width: 100%;
+  max-width: 80rem;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+}
+@media (min-width: 640px) {
+  .v2-container {
+    padding-inline: 2rem;
+  }
+}
+
+.v2-section {
+  padding-block: clamp(4rem, 7vw, 7rem);
+}
+
+.v2-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-family: var(--v2-head);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--v2-gold-bright);
+}
+.v2-kicker::before {
+  content: "";
+  width: 2rem;
+  height: 1px;
+  background: var(--v2-line-strong);
+}
+
+.v2-title {
+  font-family: var(--v2-head);
+  font-weight: 800;
+  font-size: clamp(1.85rem, 4vw, 3rem);
+  line-height: 1.08;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+  color: var(--v2-cream);
+  margin-top: 1rem;
+}
+
+.v2-sub {
+  margin-top: 1rem;
+  max-width: 42rem;
+  color: var(--v2-muted);
+  font-size: 1.02rem;
+  line-height: 1.6;
+}
+
+.v2-card {
+  background: var(--v2-surface);
+  border: 1px solid var(--v2-line);
+  border-radius: 18px;
+  box-shadow: 0 24px 50px -34px rgba(0, 0, 0, 0.75);
+  transition:
+    transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.35s ease,
+    box-shadow 0.35s ease;
+}
+.v2-card-hover:hover {
+  transform: translateY(-5px);
+  border-color: var(--v2-line-strong);
+  box-shadow: 0 30px 60px -30px rgba(201, 162, 75, 0.3);
+}
+
+.v2-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 12px;
+  background: rgba(201, 162, 75, 0.1);
+  border: 1px solid rgba(201, 162, 75, 0.3);
+  color: var(--v2-gold-bright);
+}
+
+.v2-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 999px;
+  font-family: var(--v2-head);
+  font-weight: 700;
+  font-size: 0.95rem;
+  letter-spacing: 0.01em;
+  padding: 0.95rem 1.9rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+.v2-btn-primary {
+  background: var(--v2-gold);
+  color: var(--v2-bg);
+}
+.v2-btn-primary:hover {
+  background: var(--v2-gold-bright);
+  box-shadow: 0 16px 34px -14px rgba(201, 162, 75, 0.65);
+}
+.v2-btn-ghost {
+  border: 1px solid var(--v2-line-strong);
+  color: var(--v2-cream);
+}
+.v2-btn-ghost:hover {
+  background: rgba(201, 162, 75, 0.12);
+  border-color: var(--v2-gold);
+}
+
+.v2-divider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--v2-line-strong), transparent);
+}
+
+.v2-input {
+  width: 100%;
+  border-radius: 12px;
+  border: 1px solid var(--v2-line);
+  background: rgba(8, 16, 30, 0.7);
+  padding: 0.8rem 1rem;
+  font-size: 0.9rem;
+  color: var(--v2-cream);
+  outline: none;
+  transition: border-color 0.25s ease;
+}
+.v2-input::placeholder {
+  color: rgba(156, 171, 190, 0.7);
+}
+.v2-input:focus {
+  border-color: var(--v2-gold);
+}
