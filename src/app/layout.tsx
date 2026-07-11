@@ -1,18 +1,13 @@
 import type { Metadata } from "next";
-import { Montserrat, Inter } from "next/font/google";
+import { Playfair_Display } from "next/font/google";
 import "./globals.css";
 
-const montserrat = Montserrat({
-  variable: "--font-heading",
+// Didot is a system/licensed font; Playfair Display is loaded as the
+// cross-platform (incl. Cyrillic) fallback that preserves the Didone look.
+const playfair = Playfair_Display({
+  variable: "--font-playfair",
   subsets: ["latin", "latin-ext", "cyrillic"],
-  weight: ["500", "600", "700", "800", "900"],
-  display: "swap",
-});
-
-const inter = Inter({
-  variable: "--font-body",
-  subsets: ["latin", "latin-ext", "cyrillic"],
-  weight: ["300", "400", "500", "600", "700"],
+  weight: ["400", "500", "600", "700", "800", "900"],
   display: "swap",
 });
 
@@ -46,7 +41,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${montserrat.variable} ${inter.variable} h-full antialiased`}
+      className={`${playfair.variable} h-full antialiased`}
       suppressHydrationWarning
     >
       <body className="min-h-full">{children}</body>

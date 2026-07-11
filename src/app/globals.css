@@ -15,6 +15,11 @@
 
   --background: var(--navy-950);
   --foreground: var(--cream);
+
+  /* Didot with a Didone-style web fallback (Playfair Display) for full
+     Latin + Cyrillic coverage across all language versions. */
+  --font-didot: "Didot", "Didot LT STD", "Bodoni 72", "Bodoni MT",
+    var(--font-playfair), "Times New Roman", Georgia, serif;
 }
 
 @theme inline {
@@ -31,8 +36,9 @@
   --color-cream: var(--cream);
   --color-muted: var(--muted);
 
-  --font-heading: var(--font-heading), "Segoe UI", sans-serif;
-  --font-body: var(--font-body), "Segoe UI", sans-serif;
+  --font-heading: var(--font-didot);
+  --font-body: var(--font-didot);
+  --font-sans: var(--font-didot);
 }
 
 * {
@@ -47,7 +53,7 @@ html {
 body {
   background-color: var(--navy-950);
   color: var(--cream);
-  font-family: var(--font-body);
+  font-family: var(--font-didot);
   overflow-x: hidden;
 }
 
@@ -56,7 +62,7 @@ h2,
 h3,
 h4,
 .font-heading {
-  font-family: var(--font-heading);
+  font-family: var(--font-didot);
 }
 
 /* Gold gradient text used for headline accents (as in the slides) */

@@ -1053,8 +1053,7 @@ export const CONTACT = {
   whatsappHref: "905550000000",
   email: "info@sesconstruction.com",
   mapUrl: "https://maps.app.goo.gl/9CCVgAzibqKCn6L3A",
-  mapEmbed:
-    "https://maps.google.com/maps?q=Saray%20Mahallesi%20Kleopatra%20Alanya&t=&z=15&ie=UTF8&iwloc=&output=embed",
+  mapEmbed: "https://maps.google.com/maps?q=36.559414,31.968617&z=16&output=embed",
   instagram: "https://instagram.com/sesconstruction",
   brand: "SES Construction",
 };

@@ -9,7 +9,7 @@ export function Hero() {
 
   return (
     <section id="top" className="relative flex min-h-[100svh] flex-col justify-center overflow-hidden">
-      {/* Background render */}
+      {/* Background render — shown as-is, without any darkening overlay */}
       <div className="absolute inset-0">
         <Image
           src="/images/exterior/ext-2.jpg"
@@ -19,12 +19,13 @@ export function Hero() {
           sizes="100vw"
           className="object-cover"
         />
-        <div className="absolute inset-0 bg-gradient-to-b from-navy-950/85 via-navy-950/55 to-navy-950" />
-        <div className="absolute inset-0 bg-gradient-to-r from-navy-950/90 via-navy-950/30 to-transparent" />
       </div>
 
       <div className="relative mx-auto w-full max-w-7xl px-5 pt-28 pb-16 sm:px-8">
-        <div className="max-w-2xl">
+        <div
+          className="max-w-2xl"
+          style={{ textShadow: "0 2px 18px rgba(5, 12, 26, 0.55), 0 1px 3px rgba(5, 12, 26, 0.5)" }}
+        >
           <span className="inline-flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.34em] text-gold sm:text-sm">
             <span className="h-px w-10 bg-gold/70" />
             {t.hero.brandTag}

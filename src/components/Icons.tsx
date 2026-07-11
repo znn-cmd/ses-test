@@ -1,28 +1,17 @@
 import type { SVGProps } from "react";
+import Image from "next/image";
 
-/** SES Construction chevron mark, recreated to match the brand slides. */
-export function Logo({ className = "" }: { className?: string }) {
+/** Official SES Construction logo. */
+export function Logo({ className = "h-12 w-auto" }: { className?: string }) {
   return (
-    <span className={`inline-flex items-center gap-2.5 ${className}`}>
-      <svg
-        viewBox="0 0 48 48"
-        className="h-9 w-9 shrink-0"
-        aria-hidden="true"
-        fill="none"
-      >
-        <path d="M24 4 40 15v4L24 8 8 19v-4L24 4Z" fill="currentColor" opacity="0.55" />
-        <path d="M24 13 40 24v4L24 17 8 28v-4L24 13Z" fill="currentColor" opacity="0.8" />
-        <path d="M24 22 40 33v4L24 26 8 37v-4L24 22Z" fill="currentColor" />
-      </svg>
-      <span className="flex flex-col leading-none">
-        <span className="font-heading text-lg font-extrabold tracking-[0.14em] text-cream">
-          SES
-        </span>
-        <span className="font-heading text-[0.5rem] font-semibold tracking-[0.42em] text-gold">
-          CONSTRUCTION
-        </span>
-      </span>
-    </span>
+    <Image
+      src="/images/logo.png"
+      alt="SES Construction"
+      width={551}
+      height={453}
+      priority
+      className={className}
+    />
   );
 }
 
