@@ -166,8 +166,8 @@ h4,
   --v2-gold-bright: #e4c67d;
   --v2-cream: #f2ead9;
   --v2-muted: #9cabbe;
-  --v2-head: var(--font-montserrat), "Segoe UI", system-ui, sans-serif;
-  --v2-body: var(--font-inter), "Segoe UI", system-ui, sans-serif;
+  --v2-head: var(--font-didot);
+  --v2-body: var(--font-didot);
 
   background: var(--v2-bg);
   color: var(--v2-cream);
