@@ -15,7 +15,7 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://ses-mansion.vercel.app"),
   title: "SES Mansion — Modern Living in the Heart of Alanya | 300 m from Cleopatra Beach",
   description:
-    "SES Mansion — exclusive boutique residence in central Alanya, just 300 m from Cleopatra Beach. Only 15 apartments, 1+1 to 5+1 duplexes, premium amenities, interest-free installments. RU / TR / EN.",
+    "SES Mansion — exclusive boutique residence in central Alanya, just 300 m from Cleopatra Beach. 27 apartments for sale, 1+1 to 5+1 duplexes, premium amenities, interest-free installments. RU / TR / EN.",
   keywords: [
     "SES Mansion",
     "Alanya real estate",
@@ -27,7 +27,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "SES Mansion — Modern Living in the Heart of Alanya",
     description:
-      "Boutique residence 300 m from Cleopatra Beach. Only 15 apartments. Premium amenities, interest-free installments.",
+      "Boutique residence 300 m from Cleopatra Beach. 27 apartments for sale. Premium amenities, interest-free installments.",
     type: "website",
     images: ["/images/exterior/ext-2.jpg"],
   },

@@ -172,7 +172,7 @@ const ru: Dict = {
   },
   stats: [
     { value: "300 м", label: "до пляжа Клеопатры" },
-    { value: "15", label: "квартир в блоке B" },
+    { value: "27", label: "квартир в продаже" },
     { value: "3 615 м²", label: "площадь участка" },
     { value: "2", label: "жилых блока" },
   ],
@@ -185,8 +185,8 @@ const ru: Dict = {
       "В нескольких минутах ходьбы находятся магазины, рестораны, набережная, туристический центр и вся необходимая городская инфраструктура.",
     ],
     highlights: [
-      { title: "Два жилых блока", desc: "В продаже сейчас представлен только блок B." },
-      { title: "Всего 15 квартир", desc: "В блоке B — камерная и приватная атмосфера." },
+      { title: "Два жилых блока", desc: "Проект с продуманной архитектурой и сбалансированной застройкой." },
+      { title: "27 квартир в продаже", desc: "Камерная и приватная атмосфера." },
       { title: "3 615,99 м² участка", desc: "Сбалансированная застройка с ощущением простора." },
       { title: "Ограниченный объём", desc: "Малое число квартир повышает инвестиционную ценность." },
     ],
@@ -474,7 +474,7 @@ const tr: Dict = {
   },
   stats: [
     { value: "300 m", label: "Kleopatra Plajı'na" },
-    { value: "15", label: "B Blok daire" },
+    { value: "27", label: "satıştaki daire" },
     { value: "3.615 m²", label: "arsa alanı" },
     { value: "2", label: "blok" },
   ],
@@ -487,8 +487,8 @@ const tr: Dict = {
       "Marketler, restoranlar, sahil yürüyüş yolu, turistik merkez ve günlük yaşamın ihtiyaç duyduğu tüm olanaklar projeye birkaç dakika uzaklıktadır.",
     ],
     highlights: [
-      { title: "2 bloklu proje", desc: "Ancak şu anda satışta yalnızca A/B Blok bulunuyor." },
-      { title: "Toplam 15 daire", desc: "B Blok'ta sadece 15 daire ile sakin ve özel bir yaşam." },
+      { title: "2 bloklu proje", desc: "Düşünülmüş mimari ve dengeli yerleşim." },
+      { title: "27 daire satışta", desc: "Sakin ve özel bir yaşam atmosferi." },
       { title: "3.615,99 m² arsa", desc: "Ferahlık hissi veren dengeli proje yerleşimi." },
       { title: "Sınırlı stok", desc: "Az sayıdaki daire, projeyi yatırım açısından değerli kılar." },
     ],
@@ -773,7 +773,7 @@ const en: Dict = {
   },
   stats: [
     { value: "300 m", label: "to Cleopatra Beach" },
-    { value: "15", label: "apartments in Block B" },
+    { value: "27", label: "apartments for sale" },
     { value: "3,615 m²", label: "land area" },
     { value: "2", label: "residential blocks" },
   ],
@@ -786,8 +786,8 @@ const en: Dict = {
       "Shops, restaurants, the beachfront promenade, the city center and all essential urban infrastructure are just a few minutes' walk away.",
     ],
     highlights: [
-      { title: "Two residential blocks", desc: "Only Block B is currently available for sale." },
-      { title: "Just 15 apartments", desc: "Block B offers an intimate, private atmosphere." },
+      { title: "Two residential blocks", desc: "Thoughtful architecture and a balanced layout." },
+      { title: "27 apartments for sale", desc: "An intimate, private atmosphere." },
       { title: "3,615.99 m² of land", desc: "A balanced layout with a genuine sense of space." },
       { title: "Limited stock", desc: "A small number of apartments increases investment value." },
     ],
