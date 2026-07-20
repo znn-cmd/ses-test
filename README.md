@@ -50,9 +50,9 @@ vercel --prod # прод
 
 | Поле | Значение сейчас (заглушка) | Заменить на |
 | --- | --- | --- |
-| `phoneDisplay` | `+90 555 000 00 00` | реальный телефон (для показа) |
-| `phoneHref` | `905550000000` | телефон для ссылки `tel:` (без `+`) |
-| `whatsappHref` | `905550000000` | номер WhatsApp (без `+`) |
+| `phoneDisplay` | `+90 538 011 64 45` | реальный телефон (для показа) |
+| `phoneHref` | `905380116445` | телефон для ссылки `tel:` (без `+`) |
+| `whatsappHref` | `905380116445` | номер WhatsApp (без `+`) |
 | `email` | `info@sesconstruction.com` | реальный e-mail |
 | `instagram` | `instagram.com/sesconstruction` | ссылка на Instagram |
 | `mapUrl` / `mapEmbed` | ссылка Google Maps | точная точка на карте при необходимости |
@@ -66,4 +66,4 @@ vercel --prod # прод
 ## Медиа / Media
 
 Изображения (рендеры из исходных материалов) лежат в `public/images/`:
-`exterior/` — фасады и территория, `interior/` — интерьеры и общественные зоны.
+`exterior/` — фасады и территория, `infrastructure/` — инфраструктура и общественные зоны, `apartments/` — дизайн квартир.

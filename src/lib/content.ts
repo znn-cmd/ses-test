@@ -81,7 +81,7 @@ export type Dict = {
     kicker: string;
     title: string;
     subtitle: string;
-    tabs: { exterior: string; interior: string };
+    tabs: { exterior: string; infrastructure: string; apartments: string };
   };
   payment: {
     kicker: string;
@@ -366,8 +366,12 @@ const ru: Dict = {
   gallery: {
     kicker: "Галерея",
     title: "Архитектура и интерьеры",
-    subtitle: "Визуализации фасадов, территории и интерьеров резиденции",
-    tabs: { exterior: "Экстерьер", interior: "Интерьеры" },
+    subtitle: "Визуализации фасадов, инфраструктуры и дизайна квартир",
+    tabs: {
+      exterior: "Экстерьер",
+      infrastructure: "Инфраструктура",
+      apartments: "Дизайн квартир",
+    },
   },
   payment: {
     kicker: "Оплата и сроки",
@@ -665,8 +669,12 @@ const tr: Dict = {
   gallery: {
     kicker: "Galeri",
     title: "Mimari ve iç mekânlar",
-    subtitle: "Cephe, site ve iç mekân görselleştirmeleri",
-    tabs: { exterior: "Dış Görünüm", interior: "İç Mekân" },
+    subtitle: "Cephe, sosyal donatılar ve daire tasarımı görselleştirmeleri",
+    tabs: {
+      exterior: "Dış Görünüm",
+      infrastructure: "Altyapı",
+      apartments: "Daire Tasarımı",
+    },
   },
   payment: {
     kicker: "Ödeme ve Takvim",
@@ -964,8 +972,12 @@ const en: Dict = {
   gallery: {
     kicker: "Gallery",
     title: "Architecture and interiors",
-    subtitle: "Visualizations of the facades, grounds and interiors",
-    tabs: { exterior: "Exterior", interior: "Interiors" },
+    subtitle: "Visualizations of the facades, amenities and apartment design",
+    tabs: {
+      exterior: "Exterior",
+      infrastructure: "Infrastructure",
+      apartments: "Apartment Design",
+    },
   },
   payment: {
     kicker: "Payment & schedule",
@@ -1048,9 +1060,9 @@ export const content: Record<Lang, Dict> = { ru, tr, en };
 
 /** Shared, non-localized contact details. Replace with the real ones before launch. */
 export const CONTACT = {
-  phoneDisplay: "+90 555 000 00 00",
-  phoneHref: "+905550000000",
-  whatsappHref: "905550000000",
+  phoneDisplay: "+90 538 011 64 45",
+  phoneHref: "905380116445",
+  whatsappHref: "905380116445",
   email: "info@sesconstruction.com",
   mapUrl: "https://maps.app.goo.gl/9CCVgAzibqKCn6L3A",
   mapEmbed: "https://maps.google.com/maps?q=36.559414,31.968617&z=16&output=embed",

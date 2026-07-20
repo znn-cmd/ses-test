@@ -6,6 +6,8 @@ import { useLang } from "@/lib/LanguageContext";
 import { Icon } from "./Icons";
 import { SectionHeading } from "./ui";
 
+type GalleryTab = "exterior" | "infrastructure" | "apartments";
+
 const exterior = [
   "/images/exterior/ext-2.jpg",
   "/images/exterior/ext-1.jpg",
@@ -16,22 +18,59 @@ const exterior = [
   "/images/exterior/ext-6.jpg",
 ];
 
-const interior = [
-  "/images/interior/living.jpg",
-  "/images/interior/lobby.jpg",
-  "/images/interior/kitchen.jpg",
-  "/images/interior/bedroom.jpg",
-  "/images/interior/bedroom2.jpg",
-  "/images/interior/hammam.jpg",
-  "/images/interior/gym.jpg",
-  "/images/interior/bathroom.jpg",
+const apartments = [
+  "/images/apartments/apt-01-1-salon-1.jpg",
+  "/images/apartments/apt-02-2-salon-2.jpg",
+  "/images/apartments/apt-03-3-salon-3.jpg",
+  "/images/apartments/apt-04-4-salon-4.jpg",
+  "/images/apartments/apt-05-5-salon-5.jpg",
+  "/images/apartments/apt-06-10-mutfak-3.jpg",
+  "/images/apartments/apt-07-11-ebeveyn-yatak-odasi-1.jpg",
+  "/images/apartments/apt-08-12-ebeveyn-yatak-odasi-2.jpg",
+  "/images/apartments/apt-09-13-ebeveyn-yatak-odasi-3.jpg",
+  "/images/apartments/apt-10-14-ebeveyn-yatak-odasi-4.jpg",
+  "/images/apartments/apt-11-15-cocuk-yatak-odasi-1.jpg",
+  "/images/apartments/apt-12-16-cocuk-yatak-odasi-2.jpg",
+  "/images/apartments/apt-14-18-oturma-odasi-1.jpg",
+  "/images/apartments/apt-15-19-oturma-odasi-2.jpg",
+  "/images/apartments/apt-17-21-banyo-1.jpg",
+  "/images/apartments/apt-18-22-banyo-2.jpg",
 ];
+
+const infrastructure = [
+  "/images/infrastructure/infra-07-lobi-1.jpg",
+  "/images/infrastructure/infra-08-lobi-2.jpg",
+  "/images/infrastructure/infra-09-lobi-3.jpg",
+  "/images/infrastructure/infra-10-lobi-4.jpg",
+  "/images/infrastructure/infra-11-lobi-5.jpg",
+  "/images/infrastructure/infra-01-fitness-1.jpg",
+  "/images/infrastructure/infra-02-fitness-2.jpg",
+  "/images/infrastructure/infra-03-fitness-3.jpg",
+  "/images/infrastructure/infra-04-hamam-1.jpg",
+  "/images/infrastructure/infra-05-hamam-2.jpg",
+  "/images/infrastructure/infra-15-spa-1.jpg",
+  "/images/infrastructure/infra-16-spa-2.jpg",
+  "/images/infrastructure/infra-18-cocuk-oyun-alani-1.jpg",
+  "/images/infrastructure/infra-19-cocuk-oyun-alani-2.jpg",
+];
+
+const galleryByTab: Record<GalleryTab, string[]> = {
+  exterior,
+  infrastructure,
+  apartments,
+};
+
+const tabs: GalleryTab[] = ["exterior", "infrastructure", "apartments"];
 
 export function Gallery() {
   const { t } = useLang();
-  const [tab, setTab] = useState<"exterior" | "interior">("exterior");
+  const [tab, setTab] = useState<GalleryTab>("exterior");
   const [lightbox, setLightbox] = useState<number | null>(null);
-  const images = tab === "exterior" ? exterior : interior;
+  const images = galleryByTab[tab];
+
+  useEffect(() => {
+    setLightbox(null);
+  }, [tab]);
 
   useEffect(() => {
     if (lightbox === null) return;
@@ -54,13 +93,13 @@ export function Gallery() {
         <SectionHeading kicker={t.gallery.kicker} title={t.gallery.title} subtitle={t.gallery.subtitle} center />
 
         <div className="reveal mt-8 flex justify-center">
-          <div className="inline-flex rounded-full border border-gold/30 bg-navy-850 p-1">
-            {(["exterior", "interior"] as const).map((key) => (
+          <div className="inline-flex max-w-full flex-wrap justify-center rounded-full border border-gold/30 bg-navy-850 p-1">
+            {tabs.map((key) => (
               <button
                 key={key}
                 type="button"
                 onClick={() => setTab(key)}
-                className={`rounded-full px-6 py-2.5 text-sm font-semibold transition-all ${
+                className={`rounded-full px-4 py-2.5 text-sm font-semibold transition-all sm:px-6 ${
                   tab === key ? "bg-gold text-navy-950" : "text-cream/80 hover:text-gold"
                 }`}
               >
