@@ -671,9 +671,9 @@ const tr: Dict = {
     title: "Mimari ve iç mekânlar",
     subtitle: "Cephe, sosyal donatılar ve daire tasarımı görselleştirmeleri",
     tabs: {
-      exterior: "Dış Görünüm",
-      infrastructure: "Altyapı",
-      apartments: "Daire Tasarımı",
+      exterior: "Dış Mekan Render",
+      infrastructure: "Sosyal Alanlar",
+      apartments: "İç Mekan Render",
     },
   },
   payment: {
